@@ -40,7 +40,7 @@ typedef void (*SiphonLogFn)(void* userdata, const char* msg);
  */
 typedef struct {
     char game_id[8];  ///< 6-char disc ID, null-terminated
-    char format[16];  ///< "ISO/GCM", "CISO", "GCZ", "WIA", "RVZ", "WBFS"
+    char format[16];  ///< "ISO/GCM", "CISO", "GCZ", "WIA", "RVZ", "WBFS", "WUD", "WUX"
     int  entry_count; ///< Number of entries
 } SiphonDiscInfo;
 
@@ -233,6 +233,24 @@ SiphonError siphon_disc_read(SiphonDisc* disc, const char* path, void** out_data
  * @returns 0 on success, or a SiphonError otherwise.
  */
 SiphonError siphon_disc_read_range(SiphonDisc* disc, int index, uint64_t offset, void* buf, size_t size);
+
+/**
+ * @brief Extracts a Wii U disc image to the output directory
+ *
+ * @param image The absolute path of the disc image to extract
+ * @param outdir The absolute path of the output folder dumped to
+ * @param keys_path Path to a keys.txt.
+ * @param log A log function pointer. If NULL, logs write directly to stream.
+ * @param userdata Data passed in to the log function
+ * @returns A SiphonError with the result of the extraction. 0 means it completed successfully.
+ */
+SiphonError siphon_wiiu_extract(
+    const char* image,
+    const char* outdir,
+    const char* keys_path,
+    SiphonLogFn log,
+    void* userdata
+);
 
 #ifdef __cplusplus
 }
