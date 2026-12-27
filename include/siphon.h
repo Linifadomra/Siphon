@@ -8,6 +8,7 @@
 #define SIPHON_H
 
 #include <stddef.h>
+#include <stdint.h>
 
 #ifdef __cplusplus
 extern "C" {
@@ -182,7 +183,7 @@ typedef struct SiphonDisc SiphonDisc;
  * @param size File size in bytes (0 for folder)
  * @param is_dir 1 if the entry is a folder
  */
-typedef void (*SiphonEntryFn)(void* data, const char* path, size_t size, int is_dir);
+typedef void (*SiphonEntryFn)(void* data, int index, const char* path, size_t size, int is_dir);
 
 /**
  * @brief Opens a disc image and returns a disc handle
@@ -220,6 +221,18 @@ SiphonError siphon_disc_list(SiphonDisc* disc, SiphonEntryFn on_entry, void* dat
  * @returns 0 if the file opened successfuly. A SiphonError otherwise.
  */
 SiphonError siphon_disc_read(SiphonDisc* disc, const char* path, void** out_data, size_t* out_size);
+
+/**
+ * @brief Reads a byte range from an FST entry into a caller-owned buffer
+ *
+ * @param disc A handle returned by siphon_disc_open
+ * @param index The entry index reported by siphon_disc_list
+ * @param offset Byte offset within the file
+ * @param buf Destination buffer
+ * @param size Number of bytes to read
+ * @returns 0 on success, or a SiphonError otherwise.
+ */
+SiphonError siphon_disc_read_range(SiphonDisc* disc, int index, uint64_t offset, void* buf, size_t size);
 
 #ifdef __cplusplus
 }

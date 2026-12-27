@@ -191,6 +191,11 @@ inline Error discRead(SiphonDisc* disc, const std::string& path,
     return siphon_disc_read(disc, path.c_str(), outData, outSize);
 }
 
+inline Error discReadRange(SiphonDisc* disc, int index, uint64_t offset,
+                            void* buf, size_t size) {
+    return siphon_disc_read_range(disc, index, offset, buf, size);
+}
+
 } // namespace siphon
 
 #endif // SIPHON_HPP
