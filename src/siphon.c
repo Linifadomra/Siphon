@@ -335,7 +335,7 @@ SiphonError siphon_disc_list(SiphonDisc* disc, SiphonEntryFn on_entry, void* dat
 SiphonError siphon_disc_read(SiphonDisc* disc, const char* path, void** out_data, size_t* out_size) {
     if (!disc || !path || !out_data || !out_size) return SIPHON_ERR_IO;
 
-    unsigned char* sys_buf = NULL;
+    void* sys_buf = NULL;
     size_t sys_size = 0;
     int sys = gc_disc_read_sys(disc->disc, path, &sys_buf, &sys_size);
     if (sys < 0) {
