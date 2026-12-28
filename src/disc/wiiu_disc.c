@@ -80,7 +80,7 @@ typedef struct {
 } WiiUImage;
 
 static int wiiu_read_at(const WiiUImage* img, uint64_t offset, void* dst, size_t len) {
-    if (fseeko(img->f, (off_t)offset, SEEK_SET) != 0) return -1;
+    if (fseeko(img->f, (int64_t)offset, SEEK_SET) != 0) return -1;
     return fread(dst, 1, len, img->f) == len ? 0 : -1;
 }
 
